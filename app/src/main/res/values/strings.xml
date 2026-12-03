@@ -1,6 +1,33 @@
 <resources>
     <string name="app_name">Car4U</string>
 
+    <!-- Navigation Bar -->
+    <string name="nav_home">בית</string>
+    <string name="nav_catalog">קטלוג</string>
+    <string name="nav_ai">עוזר AI</string>
+    <string name="nav_gps">סוכנויות GPS</string>
+
+    <!-- Landing / Welcome Screen -->
+    <string name="welcome_title">ברוכים הבאים ל-Car4U</string>
+    <string name="welcome_subtitle">האפליקציה המושלמת לבחירת רכבים, ייעוץ מקצועי ואבחון תקלות ברכב</string>
+    <string name="welcome_card_header">מתחילים עכשיו</string>
+    <string name="sign_in_option">התחברות לחשבון</string>
+    <string name="sign_up_option">יצירת חשבון חדש</string>
+
+    <!-- Home Dashboard -->
+    <string name="hello_user">שלום, משתמש 👋</string>
+    <string name="home_tagline">מצא את הרכב המושלם עבורך</string>
+    <string name="ai_card_title">סייע AI לבחירת רכב ✦</string>
+    <string name="ai_card_desc">ענה על מספר שאלות או שאל חופשי ונתאים לך את הרכב המדויק לפי תקציב, ביצועים וצרכים</string>
+    <string name="ai_card_button">התחל אבחון AI</string>
+
+    <string name="popular_brands_title">מותגי רכב מובילים בישראל</string>
+    <string name="popular_brands_subtitle">בחר מותג לצפייה בדגמים, מפרטים ותמונות</string>
+
+    <string name="gps_card_title">📍 סוכנויות רכב בסביבתך</string>
+    <string name="gps_card_desc">אתר אולמות תצוגה וסוכנויות קרובות אליך שבהן הרכב המבוקש זמין במלאי</string>
+    <string name="gps_card_button">חפש בסביבתי ב-GPS</string>
+
     <!-- Sign In Screen -->
     <string name="welcome_back">ברוכים הבאים!</string>
     <string name="sign_in_to_continue">התחבר כדי להמשיך</string>

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="page_padding">24dp</dimen>
+    <dimen name="card_padding">24dp</dimen>
+    <dimen name="card_corner_radius">28dp</dimen>
+    <dimen name="button_corner_radius">28dp</dimen>
     <dimen name="input_height">56dp</dimen>
     <dimen name="button_height">56dp</dimen>
+    <dimen name="logo_landing_size">180dp</dimen>
     <dimen name="logo_container_size">64dp</dimen>
     <dimen name="logo_icon_padding">14dp</dimen>
 </resources>

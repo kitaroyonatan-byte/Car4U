@@ -2,11 +2,23 @@
 <resources>
     <!-- Light Clean Purple Theme -->
     <color name="page_background">#F3E8FF</color>
+    <color name="bg_gradient_start">#F9F5FF</color>
+    <color name="bg_gradient_end">#E9D5FF</color>
+
     <color name="primary">#7C3AED</color>
     <color name="primary_purple">#7C3AED</color>
     <color name="primary_purple_dark">#6D28D9</color>
-    <color name="primary_light">#EDE9FE</color>
     <color name="primary_purple_light">#EDE9FE</color>
+    <color name="primary_light">#EDE9FE</color>
+
+    <!-- Glassmorphism Translucent Frame Colors -->
+    <color name="glass_card_bg">#B3FFFFFF</color>
+    <color name="glass_card_border">#60C4B5FD</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Secondary Button -->
+    <color name="button_secondary_bg">#1A7C3AED</color>
+    <color name="button_secondary_border">#7C3AED</color>
 
     <!-- Text Colors -->
     <color name="text_primary">#2E1065</color>

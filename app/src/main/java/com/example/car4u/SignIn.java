@@ -23,7 +23,7 @@ public class SignIn extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_sign_in);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -42,9 +42,10 @@ public class SignIn extends AppCompatActivity {
         signUpTextView.setOnClickListener(v -> {
             Intent intent = new Intent(SignIn.this, SignUp.class);
             startActivity(intent);
+            finish();
         });
 
-        // 3. לחיצה על כפתור התחברות (SignIn)
+        // 3. לחיצה על כפתור התחברות (SignIn) -> מעבר למסך הבית (HomeActivity)
         signInButton.setOnClickListener(v -> {
             String email = emailEditText.getText().toString().trim();
             String password = passwordEditText.getText().toString().trim();
@@ -52,8 +53,10 @@ public class SignIn extends AppCompatActivity {
             if (email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(SignIn.this, R.string.fill_all_fields, Toast.LENGTH_SHORT).show();
             } else {
-                // כאן תבוא לוגיקת ההתחברות (למשל Firebase / בסיס נתונים)
                 Toast.makeText(SignIn.this, R.string.signing_in, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(SignIn.this, HomeActivity.class);
+                startActivity(intent);
+                finish();
             }
         });
     }

@@ -1,5 +1,6 @@
 package com.example.car4u;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -37,10 +38,14 @@ public class SignUp extends AppCompatActivity {
         signUpButton = findViewById(R.id.signUp);
         signInTextView = findViewById(R.id.signInText);
 
-        // 2. חזרה למסך התחברות (SignIn)
-        signInTextView.setOnClickListener(v -> finish());
+        // 2. מעבר למסך התחברות (SignIn)
+        signInTextView.setOnClickListener(v -> {
+            Intent intent = new Intent(SignUp.this, SignIn.class);
+            startActivity(intent);
+            finish();
+        });
 
-        // 3. לחיצה על כפתור הרשמה (SignUp)
+        // 3. לחיצה על כפתור הרשמה (SignUp) -> מעבר למסך הבית (HomeActivity)
         signUpButton.setOnClickListener(v -> {
             String name = nameEditText.getText().toString().trim();
             String email = emailEditText.getText().toString().trim();
@@ -49,8 +54,10 @@ public class SignUp extends AppCompatActivity {
             if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(SignUp.this, R.string.fill_all_fields, Toast.LENGTH_SHORT).show();
             } else {
-                // כאן תבוא לוגיקת הרשמה (למשל Firebase / בסיס נתונים)
                 Toast.makeText(SignUp.this, R.string.signed_up_successfully, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(SignUp.this, HomeActivity.class);
+                startActivity(intent);
+                finish();
             }
         });
     }
