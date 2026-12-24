@@ -169,13 +169,16 @@
 
                     <!-- Brand 1: Toyota -->
                     <LinearLayout
+                        android:id="@+id/cardToyota"
                         android:layout_width="110dp"
                         android:layout_height="120dp"
                         android:orientation="vertical"
                         android:gravity="center"
                         android:background="@drawable/bg_brand_card"
                         android:padding="12dp"
-                        android:layout_marginEnd="12dp">
+                        android:layout_marginEnd="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <ImageView
                             android:layout_width="40dp"
@@ -203,13 +206,16 @@
 
                     <!-- Brand 2: Hyundai -->
                     <LinearLayout
+                        android:id="@+id/cardHyundai"
                         android:layout_width="110dp"
                         android:layout_height="120dp"
                         android:orientation="vertical"
                         android:gravity="center"
                         android:background="@drawable/bg_brand_card"
                         android:padding="12dp"
-                        android:layout_marginEnd="12dp">
+                        android:layout_marginEnd="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <ImageView
                             android:layout_width="40dp"
@@ -237,13 +243,16 @@
 
                     <!-- Brand 3: Kia -->
                     <LinearLayout
+                        android:id="@+id/cardKia"
                         android:layout_width="110dp"
                         android:layout_height="120dp"
                         android:orientation="vertical"
                         android:gravity="center"
                         android:background="@drawable/bg_brand_card"
                         android:padding="12dp"
-                        android:layout_marginEnd="12dp">
+                        android:layout_marginEnd="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <ImageView
                             android:layout_width="40dp"
@@ -271,13 +280,16 @@
 
                     <!-- Brand 4: Tesla -->
                     <LinearLayout
+                        android:id="@+id/cardTesla"
                         android:layout_width="110dp"
                         android:layout_height="120dp"
                         android:orientation="vertical"
                         android:gravity="center"
                         android:background="@drawable/bg_brand_card"
                         android:padding="12dp"
-                        android:layout_marginEnd="12dp">
+                        android:layout_marginEnd="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <ImageView
                             android:layout_width="40dp"
@@ -305,12 +317,15 @@
 
                     <!-- Brand 5: Skoda -->
                     <LinearLayout
+                        android:id="@+id/cardSkoda"
                         android:layout_width="110dp"
                         android:layout_height="120dp"
                         android:orientation="vertical"
                         android:gravity="center"
                         android:background="@drawable/bg_brand_card"
-                        android:padding="12dp">
+                        android:padding="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <ImageView
                             android:layout_width="40dp"

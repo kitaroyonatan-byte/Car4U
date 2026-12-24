@@ -35,6 +35,13 @@ public class HomeActivity extends AppCompatActivity {
         btnSearchGps = findViewById(R.id.btnSearchGps);
         bottomNavigationView = findViewById(R.id.bottomNavigation);
 
+        // מותגי רכב
+        findViewById(R.id.cardToyota).setOnClickListener(v -> openCatalog("Toyota"));
+        findViewById(R.id.cardHyundai).setOnClickListener(v -> openCatalog("Hyundai"));
+        findViewById(R.id.cardKia).setOnClickListener(v -> openCatalog("Kia"));
+        findViewById(R.id.cardTesla).setOnClickListener(v -> openCatalog("Tesla"));
+        findViewById(R.id.cardSkoda).setOnClickListener(v -> openCatalog("Skoda"));
+
         // כפתור הפעלת עוזר ה-AI לבחירת רכב
         btnStartAi.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, AiAssistantActivity.class);
@@ -52,7 +59,7 @@ public class HomeActivity extends AppCompatActivity {
             if (itemId == R.id.nav_home) {
                 return true;
             } else if (itemId == R.id.nav_catalog) {
-                Toast.makeText(HomeActivity.this, "קטלוג מותגים ודגמים בישראל 🚗", Toast.LENGTH_SHORT).show();
+                openCatalog("All");
                 return true;
             } else if (itemId == R.id.nav_ai) {
                 Intent intent = new Intent(HomeActivity.this, AiAssistantActivity.class);
@@ -64,5 +71,11 @@ public class HomeActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    private void openCatalog(String brand) {
+        Intent intent = new Intent(HomeActivity.this, CarCatalogActivity.class);
+        intent.putExtra("SELECTED_BRAND", brand);
+        startActivity(intent);
     }
 }
