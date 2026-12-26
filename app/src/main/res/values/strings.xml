@@ -20,6 +20,8 @@
     <string name="ai_card_title">סייע AI לבחירת רכב ✦</string>
     <string name="ai_card_desc">ענה על מספר שאלות או שאל חופשי ונתאים לך את הרכב המדויק לפי תקציב, ביצועים וצרכים</string>
     <string name="ai_card_button">התחל אבחון AI</string>
+    <string name="ai_question_hint">תכניס שאלה ואני אענה</string>
+    <string name="ai_subtitle">מחובר ל-Gemini (agy CLI) ולמסד הנתונים של Car4U</string>
 
     <string name="popular_brands_title">מותגי רכב מובילים בישראל</string>
     <string name="popular_brands_subtitle">בחר מותג לצפייה בדגמים, מפרטים ותמונות</string>

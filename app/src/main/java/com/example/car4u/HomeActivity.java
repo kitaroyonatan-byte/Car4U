@@ -2,7 +2,11 @@ package com.example.car4u;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -17,6 +21,8 @@ public class HomeActivity extends AppCompatActivity {
 
     private Button btnStartAi;
     private Button btnSearchGps;
+    private EditText etQuickQuestion;
+    private ImageView btnQuickAsk;
     private BottomNavigationView bottomNavigationView;
 
     @Override
@@ -33,6 +39,8 @@ public class HomeActivity extends AppCompatActivity {
 
         btnStartAi = findViewById(R.id.btnStartAi);
         btnSearchGps = findViewById(R.id.btnSearchGps);
+        etQuickQuestion = findViewById(R.id.etQuickQuestion);
+        btnQuickAsk = findViewById(R.id.btnQuickAsk);
         bottomNavigationView = findViewById(R.id.bottomNavigation);
 
         // מותגי רכב
@@ -41,6 +49,16 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.cardKia).setOnClickListener(v -> openCatalog("Kia"));
         findViewById(R.id.cardTesla).setOnClickListener(v -> openCatalog("Tesla"));
         findViewById(R.id.cardSkoda).setOnClickListener(v -> openCatalog("Skoda"));
+
+        // שליחת שאלה חופשית מהירה ל-AI
+        btnQuickAsk.setOnClickListener(v -> submitQuickQuestion());
+        etQuickQuestion.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEND) {
+                submitQuickQuestion();
+                return true;
+            }
+            return false;
+        });
 
         // כפתור הפעלת עוזר ה-AI לבחירת רכב
         btnStartAi.setOnClickListener(v -> {
@@ -71,6 +89,18 @@ public class HomeActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    private void submitQuickQuestion() {
+        String question = etQuickQuestion.getText().toString().trim();
+        if (TextUtils.isEmpty(question)) {
+            Toast.makeText(this, getString(R.string.ai_question_hint), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        etQuickQuestion.setText("");
+        Intent intent = new Intent(HomeActivity.this, AiAssistantActivity.class);
+        intent.putExtra("PRESET_QUERY", question);
+        startActivity(intent);
     }
 
     private void openCatalog(String brand) {

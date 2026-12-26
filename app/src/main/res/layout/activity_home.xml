@@ -121,6 +121,40 @@
                     android:lineSpacingExtra="2dp"
                     android:layout_marginTop="8dp" />
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="14dp">
+
+                    <EditText
+                        android:id="@+id/etQuickQuestion"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:hint="@string/ai_question_hint"
+                        android:imeOptions="actionSend"
+                        android:inputType="text"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_hint"
+                        android:textSize="14sp"
+                        android:background="@drawable/edit_text_bg"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp" />
+
+                    <ImageView
+                        android:id="@+id/btnQuickAsk"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:src="@drawable/ic_send"
+                        android:padding="11dp"
+                        android:background="@drawable/bg_ai_button"
+                        app:tint="@color/primary_purple"
+                        android:contentDescription="שלח"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+
                 <android.widget.Button
                     android:id="@+id/btnStartAi"
                     android:layout_width="wrap_content"
@@ -133,7 +167,7 @@
                     android:paddingEnd="24dp"
                     android:background="@drawable/bg_ai_button"
                     android:stateListAnimator="@null"
-                    android:layout_marginTop="16dp" />
+                    android:layout_marginTop="12dp" />
 
             </LinearLayout>
 

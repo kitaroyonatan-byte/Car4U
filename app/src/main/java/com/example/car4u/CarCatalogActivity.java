@@ -29,22 +29,7 @@ public class CarCatalogActivity extends AppCompatActivity {
     private LinearLayout carsContainer;
     private Button chipAll, chipToyota, chipHyundai, chipKia, chipTesla, chipSkoda;
 
-    private static class CarModel {
-        String brand;
-        String name;
-        String price;
-        String specs;
-        String desc;
-
-        CarModel(String brand, String name, String price, String specs, String desc) {
-            this.brand = brand;
-            this.name = name;
-            this.price = price;
-            this.specs = specs;
-            this.desc = desc;
-        }
-    }
-
+    private CarDatabaseHelper dbHelper;
     private final List<CarModel> allCars = new ArrayList<>();
     private String currentFilter = "All";
 
@@ -107,23 +92,9 @@ public class CarCatalogActivity extends AppCompatActivity {
     }
 
     private void initCarsData() {
-        allCars.add(new CarModel("Toyota", "Toyota Corolla Hybrid", "₪145,000", "מנוע 1.8L היברידי | 122 כ\"ס | צריכת דלק 1:22 ק\"מ/ל'", "המשפחתית הנמכרת ביותר בישראל, אמינות מושלמת וסחירות גבוהה מאוד בשוק המשומשות."));
-        allCars.add(new CarModel("Toyota", "Toyota RAV4 Plug-in Hybrid", "₪239,000", "היברידי נטען | 306 כ\"ס | הנעה כפולה 4x4", "קרוסאובר פרמיום מרווח מאוד עם יכולות שטח קלות וטווח נסיעה חשמלי נקי של כ-75 ק\"מ."));
-        allCars.add(new CarModel("Toyota", "Toyota Yaris Cross", "₪132,000", "היברידי 1.5L | 116 כ\"ס | עיצוב SUV קומפקטי", "רכב פנאי עירוני חסכוני במיוחד עם מרווח גחון גבוה וטכנולוגיות בטיחות מתקדמות."));
-
-        allCars.add(new CarModel("Hyundai", "Hyundai Ioniq 5", "₪215,000", "חשמלי מלא | טווח 480 ק\"מ | תאוצה 0-100 ב-5.2 ש'", "רכב השנה החשמלי, עיצוב רטרו-פיוצ'ריסטי מהמם, טעינה אולטרה-מהירה ותא נוסעים ענק."));
-        allCars.add(new CarModel("Hyundai", "Hyundai Tucson Hybrid", "₪189,000", "טורבו-היברידי 1.6L | 230 כ\"ס | 4x4", "קרוסאובר משפחתי יוקרתי, נוחות נסיעה יוצאת דופן ואבזור עשיר ביותר."));
-        allCars.add(new CarModel("Hyundai", "Hyundai Kona Electric", "₪169,000", "חשמלי | טווח 490 ק\"מ | 204 כ\"ס", "רכב פנאי חשמלי קומפקטי וזריז עם טווח נסיעה מעולה ועלויות אחזקה מינימליות."));
-
-        allCars.add(new CarModel("Kia", "Kia Sportage Hybrid", "₪192,000", "טורבו היברידי | 230 כ\"ס | מסכים פנורמיים", "אחד הרכבים הפופולריים והמבוקשים ביותר במשפחת הקרוסאוברים בישראל."));
-        allCars.add(new CarModel("Kia", "Kia Niro EV", "₪179,000", "חשמלי מלא | טווח 460 ק\"מ | 201 כ\"ס", "רכב חשמלי חסכוני במיוחד, ידידותי למשפחות עם תא מטען גדול במיוחד."));
-        allCars.add(new CarModel("Kia", "Kia Picanto", "₪92,000", "בנזין 1.25L | אוטומטי | חסכוני לעיר", "המכונית העירונית המובילה בישראל, קלה לחניה וזולה לתחזוקה."));
-
-        allCars.add(new CarModel("Tesla", "Tesla Model 3", "₪205,000", "חשמלי מלא | טווח 513 ק\"מ | Autopilot מתקדם", "סדאן חשמלית מתקדמת עם טכנולוגיית נהיגה חצי-אוטונומית וביצועי ספורט מרגשים."));
-        allCars.add(new CarModel("Tesla", "Tesla Model Y", "₪224,000", "קרוסאובר חשמלי | טווח 455 ק\"מ | מרחב עצום", "רכב הפנאי החשמלי הנמכר בעולם, תא מטען ענק וביצועים מעולים."));
-
-        allCars.add(new CarModel("Skoda", "Skoda Octavia", "₪164,000", "טורבו בנזין 1.4L / דיזל | 150 כ\"ס", "מלכת תא המטען והמרחב המשפחתי, נוחות נסיעה גרמנית מושלמת למשפחות ולנסיעות ארוכות."));
-        allCars.add(new CarModel("Skoda", "Skoda Kodiaq", "₪229,000", "7 מקומות | טורבו בנזין 2.0L | 190 כ\"ס", "רכב 7 מקומות יוקרתי, איכותי וחזק מאוד למשפחות גדולות ולטיולים."));
+        dbHelper = new CarDatabaseHelper(this);
+        allCars.clear();
+        allCars.addAll(dbHelper.getAllCars());
     }
 
     private void displayCars(String query, String brandFilter) {

@@ -58,9 +58,10 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvServerStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="מחובר ומעודכן בדגמי 2024"
+                android:text="@string/ai_subtitle"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -107,7 +108,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="שלום! אני עוזר ה-AI של Car4U 🤖\nאשמח לעזור לך למצוא את הרכב המושלם עבורך! באיזה סכום תקציב מדובר, או אילו תכונות הכי חשובות לך (ביצועים, רכב משפחתי, חשמלי, חיסכון בדלק)?"
+                        android:text="שלום! אני עוזר ה-AI של Car4U 🤖\nאפשר לשאול אותי כל שאלה על רכבים או על הדגמים במסד הנתונים שלנו (למשל מחירים, השוואות, חשמלי, כוח סוס או 7 מקומות).\nאני עונה רק על שאלות הקשורות לרכבים ו-Car4U."
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:lineSpacingExtra="3dp" />
@@ -197,7 +198,8 @@
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
-            android:hint="שאל את ה-AI כל דבר על רכבים..."
+            android:hint="@string/ai_question_hint"
+            android:imeOptions="actionSend"
             android:inputType="text"
             android:textColor="@color/text_primary"
             android:textColorHint="@color/text_hint"
